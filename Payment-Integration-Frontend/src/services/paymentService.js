@@ -4,14 +4,18 @@ const API_URL = 'http://127.0.0.1:8000/api';
 
 // Function to initiate eSewa payment
 export const initiateEsewa = async (amount) => {
-    const transaction_uuid = self.crypto.randomUUID();
-    const product_code = "EPAYTEST";
-    // In a real application, the signature must be generated on the backend
-    // to protect the secret key. This is a mock for frontend-only testing.
-    // const message = `total_amount=${amount},transaction_uuid=${transaction_uuid},product_code=${product_code}`;
     
-    // This is a placeholder for the backend-generated signature
-    const signature = "dummy_signature_from_frontend"; 
+    // Step 1: Get the signature and other required data from the backend
+    const fetchData = await axios.post(`${API_URL}/esewa/initiate/`, {
+        amount: amount
+    });
+
+    const {
+        total_amount,
+        transaction_uuid,
+        product_code,
+        signature,
+        } = fetchData.data;
 
     const formData = {
         amount: amount,
@@ -23,7 +27,7 @@ export const initiateEsewa = async (amount) => {
         signed_field_names: "total_amount,transaction_uuid,product_code",
         success_url: "http://localhost:5173/success",
         tax_amount: "0",
-        total_amount: amount,
+        total_amount: total_amount,
         transaction_uuid: transaction_uuid,
     };
 
