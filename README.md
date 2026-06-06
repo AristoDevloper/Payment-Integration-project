@@ -104,6 +104,54 @@ Before running the application, you need to configure your API keys for the paym
 - **Frontend:**
   - Open `Payment-Integration-Frontend/src/main.jsx`.
   - Replace `"your_stripe_public_key_here"` with your actual Stripe Publishable Key.
+ 
+    ## Security & Sandbox Disclaimer
+
+⚠️ **Important Notice**
+
+This project is intended solely for **sandbox/testing purposes**. Any API keys, merchant codes, or credentials referenced in the source code or documentation are expected to be **sandbox/test credentials only** and will **not work in production environments**.
+
+### Production Best Practices
+
+When deploying a real application:
+
+* **Never hardcode API keys, secrets, or credentials directly in your source code.**
+* Store sensitive information in environment variables using a `.env` file.
+* Access those values through your application's configuration settings.
+* Add `.env` to your `.gitignore` file to prevent accidental exposure of secrets.
+* Never commit or push production API keys, secret keys, database credentials, or other sensitive configuration files to Git repositories.
+
+### Example
+
+Instead of:
+
+```python
+stripe.api_key = "sk_live_xxxxxxxxxxxxx"
+```
+
+Use:
+
+```python
+import os
+
+stripe.api_key = os.getenv("STRIPE_SECRET_KEY")
+```
+
+And in your `.env` file:
+
+```env
+STRIPE_SECRET_KEY=sk_test_xxxxxxxxxxxxx
+```
+
+### Additional Recommendations
+
+* Rotate compromised credentials immediately.
+* Use separate credentials for development, staging, and production environments.
+* Restrict API key permissions whenever possible.
+* Review payment gateway documentation for security requirements before deploying to production.
+
+This repository is provided as a learning and testing project. It is the developer's responsibility to implement proper security practices before using any payment gateway integration in a production environment.
+
 
 ## Usage
 
