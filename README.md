@@ -105,7 +105,7 @@ Before running the application, you need to configure your API keys for the paym
   - Open `Payment-Integration-Frontend/src/main.jsx`.
   - Replace `"your_stripe_public_key_here"` with your actual Stripe Publishable Key.
  
-    ## Security & Sandbox Disclaimer
+## Security & Sandbox Disclaimer
 
 ⚠️ **Important Notice**
 
